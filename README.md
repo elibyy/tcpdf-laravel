@@ -101,3 +101,25 @@ Now access `config/tcpdf.php` to customize.
 I've got a pull-request asking for this so I've added the feature
 
 now you can use `PDF::setHeaderCallback(function($pdf){})` or `PDF::setFooterCallback(function($pdf){})`
+
+## extend tcpdf-laravel
+
+You may add an own helper to extend tcpdf-laravel. 
+
+Example "MyPDF":
+
+```php
+namespace App\Helper;
+
+class MyPDF extends \Elibyy\TCPDF\TCPDFHelper
+{
+  // ... optional constructor
+  // ... additional methods
+}
+```
+
+Inject own helper class by calling reset() with your class name before the first call of PDF
+
+```php
+  PDF::reset('App\Helper\MyPDF');
+```
