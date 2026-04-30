@@ -18,9 +18,13 @@ class TCPDF
         $this->reset();
     }
 
-    public function reset()
+    public function reset($helperClass = null)
     {
-        $class = Config::get('tcpdf.use_fpdi') ? FpdiTCPDFHelper::class : TCPDFHelper::class;
+        if ($helperClass AND class_exists($helperClass)) {
+            $class = $helperClass;
+        } else {
+            $class = Config::get('tcpdf.use_fpdi') ? FpdiTCPDFHelper::class : TCPDFHelper::class;
+        }
 
         $this->tcpdf = new $class(
             Config::get('tcpdf.page_orientation', 'P'),
